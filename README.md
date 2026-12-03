@@ -10,27 +10,15 @@ This package targets Home Assistant Core in Termux Debian on the Galaxy Tab S5e.
 4. In Termux Debian, run `apt update && apt install -y adb` to install the ADB binary used by the integration.
 5. Restart Home Assistant. Open **Settings → Devices & services → Add integration**, choose **Cawood Remote ADB**, and open **Remote ADB** in the sidebar.
 
-## Pair Debian to the tablet
+## Pair and connect in Home Assistant
 
-1. On Android, go to **Developer options → Wireless debugging**. Enable it while on your trusted home Wi-Fi. Open **Pair device with pairing code**.
-2. In Debian, run the following block. Enter the temporary pairing port when prompted, then enter the code when ADB asks.
+1. On Android, open **Developer options → Wireless debugging** and turn it on.
+2. In the **Remote ADB** sidebar panel, enter the tablet's private IPv4 address under **Tablet IP**.
+3. Tap **Pair device with pairing code** on Android. While the dialog is open, enter its pairing port and six-digit code in the panel and select **Pair device**. The panel clears the code from the form when submitted and saves only the tablet IP and connection port.
+4. Close the Android pairing dialog. Enter the port shown on the main **Wireless debugging** screen in **Connection port** and select **Connect & check UID**. The pairing port and connection port are separate.
+5. If needed, choose **Restart ADB as root**. Check whether Android changed the connection port, then run the UID check again. UID 0 confirms root access.
 
-```bash
-read -r -p 'Android wireless debugging pairing port: ' cawood_pair_port
-adb pair "127.0.0.1:${cawood_pair_port}"
-```
-
-   If loopback pairing fails, retry with the Android Wi-Fi address displayed on the pairing screen using the prompted block below. The panel still uses loopback for the regular ADB connection.
-
-```bash
-read -r -p 'Android pairing address and port, exactly as displayed: ' cawood_pair_address
-adb pair "${cawood_pair_address}"
-```
-
-3. Close the pairing dialog. Enter the **connection port** from the main Wireless debugging screen in the HA panel and select **Check connection and UID**. Use **Restart ADB as root** if required. That can interrupt the connection. Refresh the Android Wireless debugging screen, update the port if it changed, and repeat the UID check. UID 0 confirms root.
-4. An ADB command in progress can take up to 20 seconds. The panel displays bounded output and supports commands that finish on their own. A client timeout can leave a command running on Android.
-
-If HA runs as a different Debian user from the one that performed pairing, pair as the HA service user or have that user use the same local ADB server with the paired key. Verify the HA connection before relying on it remotely.
+Use **Quick commands** for device details, uptime, battery, storage, memory, installed user apps, recent logs, or network interfaces. **Android shell** accepts individual commands. Commands are time-limited and the panel caps output.
 
 ## Connect from Windows away from home
 
