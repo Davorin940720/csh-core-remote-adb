@@ -1,7 +1,7 @@
 {
   "domain": "cawood_remote_adb",
   "name": "Cawood Remote ADB",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "config_flow": true,
   "dependencies": [
     "frontend",
